@@ -1,0 +1,145 @@
+:root {
+  --bg: #0d0d0d;
+  --cream: #f0ece3;
+  --muted: #888880;
+  --accent: #c8b89a;
+  --card: #141414;
+  --rule: rgba(240, 236, 227, 0.10);
+  --shade: rgba(13, 13, 13, 0.85);
+  --hover-shade: rgba(240, 236, 227, 0.05);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bg-rgb: 13, 13, 13;
+  --cream-rgb: 240, 236, 227;
+  --accent-rgb: 200, 184, 154;
+}
+
+:root.light-mode {
+  --bg: #f5f2eb;
+  --cream: #1c1c1c;
+  --muted: #666660;
+  --accent: #a5814c;
+  --card: #ffffff;
+  --rule: rgba(28, 28, 28, 0.10);
+  --shade: rgba(245, 242, 235, 0.85);
+  --hover-shade: rgba(28, 28, 28, 0.05);
+  --bg-rgb: 245, 242, 235;
+  --cream-rgb: 28, 28, 28;
+  --accent-rgb: 165, 129, 76;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--cream);
+  font-family: "DM Sans", sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Typography globals */
+h1, h2, h3, h4, h5, h6, .playfair {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.dm-sans {
+  font-family: "DM Sans", sans-serif;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+/* Base structural classes */
+.section-padding {
+  padding: 120px 5%;
+}
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 80px 5%;
+  }
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Animations */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+  will-change: transform, opacity;
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-on-scroll,
+  .animate-on-scroll.is-visible,
+  * {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Cursor defaults hiding native cursor on desktop if preferred, but usually we just overlay it.
+   On mobile, hide custom cursors */
+@media (pointer: coarse) {
+  #cursor-dot, #cursor-ring {
+    display: none !important;
+  }
+}
+
+/* Scrollbar styling (optional but fits the aesthetic) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
