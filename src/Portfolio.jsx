@@ -100,7 +100,7 @@ function Navbar({ theme, toggleTheme }) {
   return (
     <>
       <nav className={`nav-container ${scrolled ? 'scrolled' : ''}`}>
-        <div className="nav-logo">DR. BHAVNA AMBUDKAR</div>
+        <div className="nav-logo" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})} style={{cursor: 'pointer'}}>DR. BHAVNA AMBUDKAR</div>
         <div className="nav-links">
           <a href="#about">ABOUT</a>
           <a href="#expertise">EXPERTISE</a>
@@ -153,7 +153,7 @@ function Hero() {
           AN
         </div>
         <div className={`hero-rule animate-on-scroll ${st(4)}`}></div>
-        <div className={`hero-heading hero-staircase animate-on-scroll ${st(3)}`}>
+        <div className={`hero-heading animate-on-scroll ${st(3)}`}>
           INTRAPRENEURIAL
         </div>
         <div className={`hero-heading animate-on-scroll ${st(5)}`}>
